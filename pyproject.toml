@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schedproof"
+version = "1.0.0"
+description = "Prove the timing of a fixed-priority QNX 8.0 workload before it reaches the target."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SchedProof contributors" }]
+keywords = ["qnx", "rtos", "real-time", "scheduling", "response-time-analysis", "embedded"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Embedded Systems",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[project.scripts]
+schedproof = "schedproof.cli:main"
+
+[tool.setuptools]
+packages = ["schedproof"]

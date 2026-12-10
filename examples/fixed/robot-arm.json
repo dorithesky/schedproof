@@ -1,0 +1,45 @@
+{
+  "name": "Robot Arm Controller",
+  "description": "Six-axis arm controller whose trajectory planner grew past the capacity of the core it shares with the joint loop and the EtherCAT bridge.",
+  "platform": {
+    "qnx": "8.0",
+    "target": "QEMU x86_64 (QNX SDP 8.0)",
+    "cores": 1,
+    "priority_min": 1,
+    "priority_max": 255
+  },
+  "tasks": [
+    {
+      "name": "joint_loop",
+      "priority": 235,
+      "period_us": 2000,
+      "wcet_us": 800,
+      "deadline_us": 2000,
+      "offset_us": 0,
+      "policy": "SCHED_FIFO",
+      "critical_sections": []
+    },
+    {
+      "name": "path_plan",
+      "priority": 230,
+      "period_us": 20000,
+      "wcet_us": 10000,
+      "deadline_us": 20000,
+      "offset_us": 0,
+      "policy": "SCHED_FIFO",
+      "critical_sections": []
+    },
+    {
+      "name": "ethercat_tx",
+      "priority": 240,
+      "period_us": 10000,
+      "wcet_us": 976,
+      "deadline_us": 10000,
+      "offset_us": 0,
+      "policy": "SCHED_FIFO",
+      "critical_sections": []
+    }
+  ],
+  "resources": [],
+  "isrs": []
+}

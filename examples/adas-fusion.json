@@ -1,0 +1,40 @@
+{
+  "name": "ADAS Sensor Fusion Node",
+  "description": "Torque loop, vision preprocessing and telemetry on one core, with a DMA completion handler that flushes 750 us of work in interrupt context at 500 Hz.",
+  "platform": {
+    "qnx": "8.0",
+    "target": "Raspberry Pi 5 aarch64le (QNX SDP 8.0)",
+    "cores": 1
+  },
+  "tasks": [
+    {
+      "name": "torque_loop",
+      "priority": 200,
+      "period_us": 1000,
+      "wcet_us": 300,
+      "deadline_us": 1000
+    },
+    {
+      "name": "vision_proc",
+      "priority": 120,
+      "period_us": 10000,
+      "wcet_us": 1500,
+      "deadline_us": 10000
+    },
+    {
+      "name": "telemetry",
+      "priority": 60,
+      "period_us": 50000,
+      "wcet_us": 2000,
+      "deadline_us": 50000
+    }
+  ],
+  "isrs": [
+    {
+      "name": "dma_done",
+      "mode": "handler",
+      "wcet_us": 750,
+      "period_us": 2000
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchedProof report &#8212; Robot Arm Controller</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background:#070c16; color:#e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 72px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+  border-bottom:1px solid #1e293b; padding-bottom:24px; margin-bottom:32px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing:-0.02em; }
+h2 { font-size: 17px; margin: 0 0 14px; color:#cbd5f5; letter-spacing:-0.01em; }
+.sub { color:#94a3b8; font-size: 14px; }
+.badge { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing:.04em; }
+.badge.ok { background:#052e1b; color:#4ade80; border:1px solid #14532d; }
+.badge.bad { background:#2c0a0a; color:#f87171; border:1px solid #7f1d1d; }
+.badge.warn { background:#2b1d05; color:#fbbf24; border:1px solid #78350f; }
+section { margin-bottom: 36px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 600; color:#94a3b8; padding: 8px 10px;
+  border-bottom:1px solid #1e293b; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+td { padding: 8px 10px; border-bottom:1px solid #131c2e; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.ok { color:#4ade80; font-weight:600; } td.bad { color:#f87171; font-weight:600; }
+p.ok { color:#4ade80; } p.bad { color:#f87171; }
+.kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 8px; }
+.kpi { background:#0d1526; border:1px solid #1b2740; border-radius: 12px; padding: 16px; }
+.kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .l { color:#94a3b8; font-size: 12px; margin-top: 4px; text-transform: uppercase; letter-spacing:.06em; }
+.bd-row { display:flex; align-items:center; gap: 12px; margin-bottom: 8px; }
+.bd-name { width: 190px; font-size: 12px; color:#cbd5f5; overflow:hidden; text-overflow:ellipsis; }
+.bd-bar { flex:1; height: 16px; background:#0d1526; border-radius: 4px; display:flex; overflow:hidden; }
+.bd-val { width: 92px; text-align:right; font-size: 12px; color:#94a3b8; }
+.seg { display:block; height:100%; }
+.card { background:#0d1526; border:1px solid #1b2740; border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+.card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tag { font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
+.tag.ok { background:#052e1b; color:#4ade80; border:1px solid #14532d; }
+.tag.bad { background:#2c0a0a; color:#f87171; border:1px solid #7f1d1d; }
+.timeline { background:#0b1220; border-radius: 12px; padding: 8px; border:1px solid #16213a; }
+ul { margin: 8px 0 0 18px; padding:0; } li { margin: 4px 0; font-size: 13px; color:#cbd5e1; }
+pre.code { background:#0b1220; border:1px solid #16213a; border-radius:10px; padding:16px;
+  overflow-x:auto; font-size: 12px; line-height:1.5; color:#cbd5e1; }
+details { margin-top: 12px; } summary { cursor:pointer; color:#94a3b8; font-size:13px; }
+footer { border-top:1px solid #1e293b; padding-top:18px; color:#64748b; font-size:12px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.two { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .two, .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>SchedProof &#8212; Robot Arm Controller</h1>
+    <div class="sub">Six-axis arm controller whose trajectory planner grew past the capacity of the core it shares with the joint loop and the EtherCAT bridge.</div>
+    <div class="sub mono" style="margin-top:8px">QEMU x86_64 (QNX SDP 8.0) &middot; QNX 8.0 &middot; model 15f83b5d89c3</div>
+  </div>
+  <div class="badge warn">OVERLOADED</div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="v">104.0%</div><div class="l">thread utilisation</div></div>
+  <div class="kpi"><div class="v">0.0%</div><div class="l">interrupt load</div></div>
+  <div class="kpi"><div class="v">1</div><div class="l">threads missing deadline</div></div>
+  <div class="kpi"><div class="v">-94.4%</div><div class="l">worst slack</div></div>
+</section>
+
+<section>
+  <h2>Worst-case response time</h2>
+  <p class="sub">R<sub>i</sub> = C<sub>i</sub> + B<sub>i</sub> + interference from higher priorities + interrupt load + dispatcher passes.
+  Dispatcher overhead is modelled at 2 us per preemption.</p>
+  <table>
+    <thead><tr><th>thread</th><th>prio</th><th>WCET</th><th>period</th><th>blocking</th>
+    <th>WCRT</th><th>deadline</th><th>slack</th><th></th></tr></thead>
+    <tbody><tr><td class='mono'>joint_loop</td><td class='num'>200</td><td class='num'>800 us</td><td class='num'>2,000 us</td><td class='num'>0 us</td><td class='num'>804 us</td><td class='num'>2,000 us</td><td class='num'>59.8%</td><td class='ok'>PASS</td></tr><tr><td class='mono'>path_plan</td><td class='num'>100</td><td class='num'>10.00 ms</td><td class='num'>20.00 ms</td><td class='num'>0 us</td><td class='num'>17.24 ms</td><td class='num'>20.00 ms</td><td class='num'>13.8%</td><td class='ok'>PASS</td></tr><tr><td class='mono'>ethercat_tx</td><td class='num'>50</td><td class='num'>1,400 us</td><td class='num'>10.00 ms</td><td class='num'>0 us</td><td class='num'>19.44 ms</td><td class='num'>10.00 ms</td><td class='num'>-94.4%</td><td class='bad'>MISS</td></tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Where the time goes</h2>
+  <div class="bd-row"><div class="bd-name mono">joint_loop</div><div class="bd-bar"><span class="seg" style="width:99.50%;background:#4f9cf9" title="job: 800 us"></span><span class="seg" style="width:0.50%;background:#64748b" title="dispatcher: 4 us"></span></div><div class="bd-val mono">804 us</div></div><div class="bd-row"><div class="bd-name mono">path_plan</div><div class="bd-bar"><span class="seg" style="width:58.02%;background:#4f9cf9" title="job: 10000 us"></span><span class="seg" style="width:41.77%;background:#38bdf8" title="interference: 7200 us"></span><span class="seg" style="width:0.21%;background:#64748b" title="dispatcher: 36 us"></span></div><div class="bd-val mono">17.24 ms</div></div><div class="bd-row"><div class="bd-name mono">ethercat_tx</div><div class="bd-bar"><span class="seg" style="width:7.20%;background:#4f9cf9" title="job: 1400 us"></span><span class="seg" style="width:92.57%;background:#38bdf8" title="interference: 18000 us"></span><span class="seg" style="width:0.23%;background:#64748b" title="dispatcher: 44 us"></span></div><div class="bd-val mono">19.44 ms</div></div>
+</section>
+
+<section>
+  <h2>Simulated schedule</h2>
+  <div class="timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 144" width="100%" role="img" aria-label="Schedule timeline"><rect x="0" y="0" width="960" height="144" fill="#0b1220" rx="10"/><rect x="168" y="26" width="776" height="24" fill="#0f172a"/><text x="158" y="42.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">joint_loop</text><rect x="168" y="50" width="776" height="24" fill="#0d1526"/><text x="158" y="66.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">path_plan</text><rect x="168" y="74" width="776" height="24" fill="#0f172a"/><text x="158" y="90.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">ethercat_tx</text><line x1="168.0" y1="26" x2="168.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="168.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">0.0 ms</text><line x1="265.0" y1="26" x2="265.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="265.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">1.7 ms</text><line x1="362.0" y1="26" x2="362.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="362.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">3.4 ms</text><line x1="459.0" y1="26" x2="459.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="459.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">5.1 ms</text><line x1="556.0" y1="26" x2="556.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="556.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">6.8 ms</text><line x1="653.0" y1="26" x2="653.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="653.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">8.4 ms</text><line x1="750.0" y1="26" x2="750.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="750.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">10.1 ms</text><line x1="847.0" y1="26" x2="847.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="847.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">11.8 ms</text><line x1="944.0" y1="26" x2="944.0" y2="98" stroke="#1e293b" stroke-width="1"/><text x="944.0" y="114" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">13.5 ms</text><rect x="168.0" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 0-800 us (800 us)</title></rect><rect x="214.0" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 800-802 us (2 us)</title></rect><rect x="214.1" y="54" width="68.9" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 802-2000 us (1198 us)</title></rect><rect x="283.0" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 2000-2002 us (2 us)</title></rect><rect x="283.1" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 2002-2802 us (800 us)</title></rect><rect x="329.1" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 2802-2804 us (2 us)</title></rect><rect x="329.2" y="54" width="68.7" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 2804-4000 us (1196 us)</title></rect><rect x="397.9" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 4000-4002 us (2 us)</title></rect><rect x="398.0" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 4002-4802 us (800 us)</title></rect><rect x="444.0" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 4802-4804 us (2 us)</title></rect><rect x="444.1" y="54" width="68.7" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 4804-6000 us (1196 us)</title></rect><rect x="512.9" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 6000-6002 us (2 us)</title></rect><rect x="513.0" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 6002-6802 us (800 us)</title></rect><rect x="559.0" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 6802-6804 us (2 us)</title></rect><rect x="559.1" y="54" width="68.7" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 6804-8000 us (1196 us)</title></rect><rect x="627.9" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 8000-8002 us (2 us)</title></rect><rect x="628.0" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 8002-8802 us (800 us)</title></rect><rect x="674.0" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 8802-8804 us (2 us)</title></rect><rect x="674.1" y="54" width="68.7" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 8804-10000 us (1196 us)</title></rect><rect x="742.8" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 10000-10002 us (2 us)</title></rect><rect x="742.9" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 10002-10802 us (800 us)</title></rect><rect x="788.9" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 10802-10804 us (2 us)</title></rect><rect x="789.0" y="54" width="68.7" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 10804-12000 us (1196 us)</title></rect><rect x="857.8" y="30" width="1.0" height="16" fill="#64748b" rx="2"><title>joint_loop overhead 12000-12002 us (2 us)</title></rect><rect x="857.9" y="30" width="46.0" height="16" fill="#4f9cf9" rx="2"><title>joint_loop cpu 12002-12802 us (800 us)</title></rect><rect x="903.9" y="54" width="1.0" height="16" fill="#64748b" rx="2"><title>path_plan overhead 12802-12804 us (2 us)</title></rect><rect x="904.0" y="54" width="40.0" height="16" fill="#4f9cf9" rx="2"><title>path_plan cpu 12804-14000 us (1196 us)</title></rect><line x1="283.0" y1="28" x2="283.0" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><line x1="742.8" y1="76" x2="742.8" y2="96" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 3"/><circle cx="742.8" cy="76" r="3" fill="#ef4444"/><line x1="397.9" y1="28" x2="397.9" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><line x1="512.9" y1="28" x2="512.9" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><line x1="627.9" y1="28" x2="627.9" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><line x1="742.8" y1="28" x2="742.8" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><line x1="857.8" y1="28" x2="857.8" y2="48" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/><rect x="168" y="126" width="10" height="10" fill="#4f9cf9" rx="2"/><text x="183" y="135" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">running</text><rect x="234.8" y="126" width="10" height="10" fill="#f5a524" rx="2"/><text x="249.8" y="135" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">critical section</text><rect x="359.20000000000005" y="126" width="10" height="10" fill="#ef4444" rx="2"/><text x="374.20000000000005" y="135" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">blocked on mutex</text><rect x="483.6" y="126" width="10" height="10" fill="#a855f7" rx="2"/><text x="498.6" y="135" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">interrupt handler</text></svg></div>
+  <div class="two" style="margin-top:16px">
+    <div>
+      <p class="sub">Deadline misses in the simulated hyperperiod: <strong>2</strong></p>
+      <p>No priority inversion occurred in the simulated window.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>thread</th><th>observed</th><th>proved bound</th></tr></thead>
+        <tbody><tr><td class='mono'>ethercat_tx</td><td class='num'>19.44 ms</td><td class='num'>19.44 ms</td></tr><tr><td class='mono'>joint_loop</td><td class='num'>802 us</td><td class='num'>804 us</td></tr><tr><td class='mono'>path_plan</td><td class='num'>17.23 ms</td><td class='num'>17.24 ms</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section><h2>Fix</h2><p>Recommended: <strong class='ok'>Shrink ethercat_tx by 424 us</strong> - the first intervention that makes every deadline fit.</p><div class='card'><div class='card-head'><strong>Reassign priorities (Audsley)</strong><span class='tag bad'>insufficient</span></div><p class='sub'>No fixed-priority order fits this workload: the problem is work, not order.</p><ul><li class='mono'>no thread can occupy any remaining priority level without missing its deadline: the workload is infeasible for fixed-priority scheduling on one CPU regardless of priority order</li></ul></div><div class='card'><div class='card-head'><strong>Shrink ethercat_tx by 424 us</strong><span class='tag ok'>feasible</span></div><p class='sub'>ethercat_tx must execute in at most 976 us (currently 1400 us) for every deadline to fit - a 424 us (30%) cut, with the best priority order SchedProof could find.</p><ul><li class='mono'>Look for work in the job that can move to a lower-priority thread, be cached, or be bounded by a smaller buffer.</li><li class='mono'>Plan: ethercat_tx 240, joint_loop 235, path_plan 230.</li></ul></div><div class='card'><div class='card-head'><strong>Blocking budget</strong><span class='tag ok'>feasible</span></div><p class='sub'>How much mutex blocking each thread can still absorb before it misses.</p><ul><li class='mono'>joint_loop: can absorb up to 1196 us of blocking (currently 0 us)</li><li class='mono'>path_plan: can absorb up to 1960 us of blocking (currently 0 us)</li><li class='mono'>ethercat_tx: misses even with zero blocking - blocking is not the problem</li></ul></div></section>
+<section><h2>QNX artefacts</h2><p>Generated for <span class='mono'>QEMU x86_64 (QNX SDP 8.0)</span>, QNX 8.0:</p><ul><li class='mono'>schedproof_config.h</li><li class='mono'>schedproof_setup.c</li><li class='mono'>schedproof_check.c</li></ul><p>Each thread is created with <span class='mono'>PTHREAD_EXPLICIT_SCHED</span> and the planned policy/priority, mutexes get <span class='mono'>PTHREAD_PRIO_INHERIT</span> (or <span class='mono'>PTHREAD_PRIO_PROTECT</span> with a ceiling), and interrupt sources are attached with <span class='mono'>InterruptAttachEvent()</span> so their work runs in a thread at a priority the analysis can account for.</p><pre class='code mono'>    unsigned    period_us;
+    unsigned    wcet_us;
+    unsigned    deadline_us;
+    unsigned    response_us;   /* SchedProof worst-case response-time bound */
+} sp_task_cfg_t;
+
+typedef struct {
+    const char     *name;
+    int             protocol;  /* PTHREAD_PRIO_INHERIT / PTHREAD_PRIO_PROTECT */
+    int             ceiling;   /* meaningful for PTHREAD_PRIO_PROTECT */
+    pthread_mutex_t storage;   /* ready for pthread_mutex_init() */
+    pthread_mutex_t *handle;
+} sp_mutex_cfg_t;
+
+typedef struct {
+    const char *name;
+    int         irq;               /* interrupt number on the target */
+    int         service_priority;  /* priority of the thread that drains the pulse */
+    unsigned    period_us;
+    unsigned    wcet_us;
+    int         attach_id;         /* InterruptAttachEvent() result, or -1 */
+} sp_isr_cfg_t;
+
+extern const sp_task_cfg_t sp_tasks[SP_TASK_COUNT];</pre></section>
+
+<section>
+  <h2>Model notes</h2>
+  <ul><li>total utilisation is 104.0% of one CPU - no priority assignment can make this workload schedulable; reduce work or add cores.</li></ul>
+</section>
+
+<footer>
+  <div>SchedProof v1.0.0 &middot; generated 2026-12-10 23:36 UTC</div>
+  <div class="mono">model 15f83b5d89c3</div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchedProof report &#8212; ADAS Sensor Fusion Node</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background:#070c16; color:#e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 24px 72px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+header { display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
+  border-bottom:1px solid #1e293b; padding-bottom:24px; margin-bottom:32px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing:-0.02em; }
+h2 { font-size: 17px; margin: 0 0 14px; color:#cbd5f5; letter-spacing:-0.01em; }
+.sub { color:#94a3b8; font-size: 14px; }
+.badge { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; letter-spacing:.04em; }
+.badge.ok { background:#052e1b; color:#4ade80; border:1px solid #14532d; }
+.badge.bad { background:#2c0a0a; color:#f87171; border:1px solid #7f1d1d; }
+.badge.warn { background:#2b1d05; color:#fbbf24; border:1px solid #78350f; }
+section { margin-bottom: 36px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 600; color:#94a3b8; padding: 8px 10px;
+  border-bottom:1px solid #1e293b; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+td { padding: 8px 10px; border-bottom:1px solid #131c2e; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.ok { color:#4ade80; font-weight:600; } td.bad { color:#f87171; font-weight:600; }
+p.ok { color:#4ade80; } p.bad { color:#f87171; }
+.kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 8px; }
+.kpi { background:#0d1526; border:1px solid #1b2740; border-radius: 12px; padding: 16px; }
+.kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .l { color:#94a3b8; font-size: 12px; margin-top: 4px; text-transform: uppercase; letter-spacing:.06em; }
+.bd-row { display:flex; align-items:center; gap: 12px; margin-bottom: 8px; }
+.bd-name { width: 190px; font-size: 12px; color:#cbd5f5; overflow:hidden; text-overflow:ellipsis; }
+.bd-bar { flex:1; height: 16px; background:#0d1526; border-radius: 4px; display:flex; overflow:hidden; }
+.bd-val { width: 92px; text-align:right; font-size: 12px; color:#94a3b8; }
+.seg { display:block; height:100%; }
+.card { background:#0d1526; border:1px solid #1b2740; border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+.card-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.tag { font-size:11px; padding:3px 9px; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
+.tag.ok { background:#052e1b; color:#4ade80; border:1px solid #14532d; }
+.tag.bad { background:#2c0a0a; color:#f87171; border:1px solid #7f1d1d; }
+.timeline { background:#0b1220; border-radius: 12px; padding: 8px; border:1px solid #16213a; }
+ul { margin: 8px 0 0 18px; padding:0; } li { margin: 4px 0; font-size: 13px; color:#cbd5e1; }
+pre.code { background:#0b1220; border:1px solid #16213a; border-radius:10px; padding:16px;
+  overflow-x:auto; font-size: 12px; line-height:1.5; color:#cbd5e1; }
+details { margin-top: 12px; } summary { cursor:pointer; color:#94a3b8; font-size:13px; }
+footer { border-top:1px solid #1e293b; padding-top:18px; color:#64748b; font-size:12px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.two { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 760px) { .two, .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>SchedProof &#8212; ADAS Sensor Fusion Node</h1>
+    <div class="sub">Torque loop, vision preprocessing and telemetry on one core, with a DMA completion handler that flushes 750 us of work in interrupt context at 500 Hz.</div>
+    <div class="sub mono" style="margin-top:8px">Raspberry Pi 5 aarch64le (QNX SDP 8.0) &middot; QNX 8.0 &middot; model 8ef5fab29a88</div>
+  </div>
+  <div class="badge bad">FAIL</div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="v">49.0%</div><div class="l">thread utilisation</div></div>
+  <div class="kpi"><div class="v">37.5%</div><div class="l">interrupt load</div></div>
+  <div class="kpi"><div class="v">1</div><div class="l">threads missing deadline</div></div>
+  <div class="kpi"><div class="v">-5.4%</div><div class="l">worst slack</div></div>
+</section>
+
+<section>
+  <h2>Worst-case response time</h2>
+  <p class="sub">R<sub>i</sub> = C<sub>i</sub> + B<sub>i</sub> + interference from higher priorities + interrupt load + dispatcher passes.
+  Dispatcher overhead is modelled at 2 us per preemption.</p>
+  <table>
+    <thead><tr><th>thread</th><th>prio</th><th>WCET</th><th>period</th><th>blocking</th>
+    <th>WCRT</th><th>deadline</th><th>slack</th><th></th></tr></thead>
+    <tbody><tr><td class='mono'>torque_loop</td><td class='num'>200</td><td class='num'>300 us</td><td class='num'>1,000 us</td><td class='num'>0 us</td><td class='num'>1,054 us</td><td class='num'>1,000 us</td><td class='num'>-5.4%</td><td class='bad'>MISS</td></tr><tr><td class='mono'>vision_proc</td><td class='num'>120</td><td class='num'>1,500 us</td><td class='num'>10.00 ms</td><td class='num'>0 us</td><td class='num'>5,586 us</td><td class='num'>10.00 ms</td><td class='num'>44.1%</td><td class='ok'>PASS</td></tr><tr><td class='mono'>telemetry</td><td class='num'>60</td><td class='num'>2,000 us</td><td class='num'>50.00 ms</td><td class='num'>0 us</td><td class='num'>15.90 ms</td><td class='num'>50.00 ms</td><td class='num'>68.2%</td><td class='ok'>PASS</td></tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Where the time goes</h2>
+  <div class="bd-row"><div class="bd-name mono">torque_loop</div><div class="bd-bar"><span class="seg" style="width:28.46%;background:#4f9cf9" title="job: 300 us"></span><span class="seg" style="width:71.16%;background:#a855f7" title="interrupts: 750 us"></span><span class="seg" style="width:0.38%;background:#64748b" title="dispatcher: 4 us"></span></div><div class="bd-val mono">1,054 us</div></div><div class="bd-row"><div class="bd-name mono">vision_proc</div><div class="bd-bar"><span class="seg" style="width:26.85%;background:#4f9cf9" title="job: 1500 us"></span><span class="seg" style="width:32.22%;background:#38bdf8" title="interference: 1800 us"></span><span class="seg" style="width:40.28%;background:#a855f7" title="interrupts: 2250 us"></span><span class="seg" style="width:0.64%;background:#64748b" title="dispatcher: 36 us"></span></div><div class="bd-val mono">5,586 us</div></div><div class="bd-row"><div class="bd-name mono">telemetry</div><div class="bd-bar"><span class="seg" style="width:12.58%;background:#4f9cf9" title="job: 2000 us"></span><span class="seg" style="width:49.04%;background:#38bdf8" title="interference: 7800 us"></span><span class="seg" style="width:37.73%;background:#a855f7" title="interrupts: 6000 us"></span><span class="seg" style="width:0.65%;background:#64748b" title="dispatcher: 104 us"></span></div><div class="bd-val mono">15.90 ms</div></div>
+</section>
+
+<section>
+  <h2>Simulated schedule</h2>
+  <div class="timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 168" width="100%" role="img" aria-label="Schedule timeline"><rect x="0" y="0" width="960" height="168" fill="#0b1220" rx="10"/><rect x="168" y="26" width="776" height="24" fill="#0f172a"/><text x="158" y="42.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">dma_done</text><rect x="168" y="50" width="776" height="24" fill="#0d1526"/><text x="158" y="66.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">torque_loop</text><rect x="168" y="74" width="776" height="24" fill="#0f172a"/><text x="158" y="90.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">vision_proc</text><rect x="168" y="98" width="776" height="24" fill="#0d1526"/><text x="158" y="114.32" fill="#cbd5f5" font-size="12" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" text-anchor="end">telemetry</text><line x1="168.0" y1="26" x2="168.0" y2="122" stroke="#1e293b" stroke-width="1"/><text x="168.0" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">0 us</text><line x1="264.6" y1="26" x2="264.6" y2="122" stroke="#1e293b" stroke-width="1"/><text x="264.6" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">168 us</text><line x1="361.7" y1="26" x2="361.7" y2="122" stroke="#1e293b" stroke-width="1"/><text x="361.7" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">337 us</text><line x1="458.9" y1="26" x2="458.9" y2="122" stroke="#1e293b" stroke-width="1"/><text x="458.9" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">506 us</text><line x1="556.0" y1="26" x2="556.0" y2="122" stroke="#1e293b" stroke-width="1"/><text x="556.0" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">675 us</text><line x1="652.6" y1="26" x2="652.6" y2="122" stroke="#1e293b" stroke-width="1"/><text x="652.6" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">843 us</text><line x1="749.7" y1="26" x2="749.7" y2="122" stroke="#1e293b" stroke-width="1"/><text x="749.7" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">1012 us</text><line x1="846.9" y1="26" x2="846.9" y2="122" stroke="#1e293b" stroke-width="1"/><text x="846.9" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">1181 us</text><line x1="944.0" y1="26" x2="944.0" y2="122" stroke="#1e293b" stroke-width="1"/><text x="944.0" y="138" fill="#64748b" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">1350 us</text><rect x="168.0" y="30" width="431.1" height="16" fill="#a855f7" rx="2"><title>dma_done isr 0-750 us (750 us)</title></rect><rect x="599.1" y="54" width="172.4" height="16" fill="#4f9cf9" rx="2"><title>torque_loop cpu 750-1050 us (300 us)</title></rect><rect x="771.6" y="54" width="1.1" height="16" fill="#64748b" rx="2"><title>torque_loop overhead 1050-1052 us (2 us)</title></rect><rect x="772.7" y="54" width="171.3" height="16" fill="#4f9cf9" rx="2"><title>torque_loop cpu 1052-1352 us (300 us)</title></rect><line x1="742.8" y1="52" x2="742.8" y2="72" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 3"/><circle cx="742.8" cy="52" r="3" fill="#ef4444"/><rect x="168" y="150" width="10" height="10" fill="#4f9cf9" rx="2"/><text x="183" y="159" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">running</text><rect x="234.8" y="150" width="10" height="10" fill="#f5a524" rx="2"/><text x="249.8" y="159" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">critical section</text><rect x="359.20000000000005" y="150" width="10" height="10" fill="#ef4444" rx="2"/><text x="374.20000000000005" y="159" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">blocked on mutex</text><rect x="483.6" y="150" width="10" height="10" fill="#a855f7" rx="2"/><text x="498.6" y="159" fill="#94a3b8" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">interrupt handler</text></svg></div>
+  <div class="two" style="margin-top:16px">
+    <div>
+      <p class="sub">Deadline misses in the simulated hyperperiod: <strong>25</strong></p>
+      <p>No priority inversion occurred in the simulated window.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>thread</th><th>observed</th><th>proved bound</th></tr></thead>
+        <tbody><tr><td class='mono'>telemetry</td><td class='num'>15.85 ms</td><td class='num'>15.90 ms</td></tr><tr><td class='mono'>torque_loop</td><td class='num'>1,052 us</td><td class='num'>1,054 us</td></tr><tr><td class='mono'>vision_proc</td><td class='num'>5,568 us</td><td class='num'>5,586 us</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section><h2>Fix</h2><p>Recommended: <strong class='ok'>Defer dma_done to an interrupt thread</strong> - the first intervention that makes every deadline fit.</p><div class='card'><div class='card-head'><strong>Reassign priorities (Audsley)</strong><span class='tag bad'>insufficient</span></div><p class='sub'>No fixed-priority order fits this workload: the problem is work, not order.</p><ul><li class='mono'>no thread can occupy any remaining priority level without missing its deadline: the workload is infeasible for fixed-priority scheduling on one CPU regardless of priority order</li></ul></div><div class='card'><div class='card-head'><strong>Defer dma_done to an interrupt thread</strong><span class='tag ok'>feasible</span></div><p class='sub'>Service dma_done in a thread at priority 59 instead of in interrupt context (InterruptAttachEvent + pulse).</p><ul><li class='mono'>dma_done: 750 us every 2000 us ran above every thread and preempted all of them (38% of the CPU).</li><li class='mono'>Resulting plan: torque_loop 240, telemetry 235, vision_proc 230, dma_done service thread 59.</li></ul></div><div class='card'><div class='card-head'><strong>Interrupt load, not torque_loop, is the problem</strong><span class='tag bad'>insufficient</span></div><p class='sub'>torque_loop already loses 750 us of its 1000 us deadline to interrupt handlers, so shrinking the job cannot fix it: the interrupt work has to leave interrupt context.</p><ul></ul></div><div class='card'><div class='card-head'><strong>Blocking budget</strong><span class='tag ok'>feasible</span></div><p class='sub'>How much mutex blocking each thread can still absorb before it misses.</p><ul><li class='mono'>torque_loop: misses even with zero blocking - blocking is not the problem</li><li class='mono'>vision_proc: can absorb up to 1690 us of blocking (currently 0 us)</li><li class='mono'>telemetry: can absorb up to 6430 us of blocking (currently 0 us)</li></ul></div></section>
+<section><h2>QNX artefacts</h2><p>Generated for <span class='mono'>Raspberry Pi 5 aarch64le (QNX SDP 8.0)</span>, QNX 8.0:</p><ul><li class='mono'>schedproof_config.h</li><li class='mono'>schedproof_setup.c</li><li class='mono'>schedproof_check.c</li></ul><p>Each thread is created with <span class='mono'>PTHREAD_EXPLICIT_SCHED</span> and the planned policy/priority, mutexes get <span class='mono'>PTHREAD_PRIO_INHERIT</span> (or <span class='mono'>PTHREAD_PRIO_PROTECT</span> with a ceiling), and interrupt sources are attached with <span class='mono'>InterruptAttachEvent()</span> so their work runs in a thread at a priority the analysis can account for.</p><pre class='code mono'>    unsigned    period_us;
+    unsigned    wcet_us;
+    unsigned    deadline_us;
+    unsigned    response_us;   /* SchedProof worst-case response-time bound */
+} sp_task_cfg_t;
+
+typedef struct {
+    const char     *name;
+    int             protocol;  /* PTHREAD_PRIO_INHERIT / PTHREAD_PRIO_PROTECT */
+    int             ceiling;   /* meaningful for PTHREAD_PRIO_PROTECT */
+    pthread_mutex_t storage;   /* ready for pthread_mutex_init() */
+    pthread_mutex_t *handle;
+} sp_mutex_cfg_t;
+
+typedef struct {
+    const char *name;
+    int         irq;               /* interrupt number on the target */
+    int         service_priority;  /* priority of the thread that drains the pulse */
+    unsigned    period_us;
+    unsigned    wcet_us;
+    int         attach_id;         /* InterruptAttachEvent() result, or -1 */
+} sp_isr_cfg_t;
+
+extern const sp_task_cfg_t sp_tasks[SP_TASK_COUNT];</pre></section>
+
+<section>
+  <h2>Model notes</h2>
+  <ul><li>none</li></ul>
+</section>
+
+<footer>
+  <div>SchedProof v1.0.0 &middot; generated 2026-12-10 23:36 UTC</div>
+  <div class="mono">model 8ef5fab29a88</div>
+</footer>
+</div>
+</body>
+</html>

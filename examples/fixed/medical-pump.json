@@ -1,0 +1,74 @@
+{
+  "name": "Infusion Pump Controller",
+  "description": "Insulin delivery controller on QNX 8.0: a 2 ms dose loop, a 1 ms ADC sampler and a 20 ms display refresh that shares the SPI bus with the dose loop.",
+  "platform": {
+    "qnx": "8.0",
+    "target": "QEMU aarch64le (QNX SDP 8.0)",
+    "cores": 1,
+    "priority_min": 1,
+    "priority_max": 255
+  },
+  "tasks": [
+    {
+      "name": "dose_loop",
+      "priority": 240,
+      "period_us": 2000,
+      "wcet_us": 250,
+      "deadline_us": 2000,
+      "offset_us": 0,
+      "policy": "SCHED_FIFO",
+      "critical_sections": [
+        {
+          "resource": "spi_bus",
+          "length_us": 60,
+          "at_us": 100
+        }
+      ]
+    },
+    {
+      "name": "adc_sampler",
+      "priority": 235,
+      "period_us": 1000,
+      "wcet_us": 150,
+      "deadline_us": 1000,
+      "offset_us": 0,
+      "policy": "SCHED_FIFO",
+      "critical_sections": [
+        {
+          "resource": "adc_mutex",
+          "length_us": 40,
+          "at_us": 50
+        }
+      ]
+    },
+    {
+      "name": "ui_refresh",
+      "priority": 230,
+      "period_us": 20000,
+      "wcet_us": 2000,
+      "deadline_us": 20000,
+      "offset_us": 1800,
+      "policy": "SCHED_FIFO",
+      "critical_sections": [
+        {
+          "resource": "spi_bus",
+          "length_us": 1746,
+          "at_us": 0
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "spi_bus",
+      "protocol": "inherit",
+      "ceiling": 240
+    },
+    {
+      "name": "adc_mutex",
+      "protocol": "inherit",
+      "ceiling": 235
+    }
+  ],
+  "isrs": []
+}

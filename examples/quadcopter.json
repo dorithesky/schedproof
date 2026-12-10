@@ -1,0 +1,32 @@
+{
+  "name": "Quadcopter Attitude Loop",
+  "description": "Flight controller whose threads were prioritised by when they were written, not by urgency: the SD logger outranks the motor mixer and the attitude estimator.",
+  "platform": {
+    "qnx": "8.0",
+    "target": "Raspberry Pi 5 aarch64le (QNX SDP 8.0)",
+    "cores": 1
+  },
+  "tasks": [
+    {
+      "name": "motor_mixer",
+      "priority": 50,
+      "period_us": 1000,
+      "wcet_us": 250,
+      "deadline_us": 1000
+    },
+    {
+      "name": "state_est",
+      "priority": 100,
+      "period_us": 2000,
+      "wcet_us": 300,
+      "deadline_us": 2000
+    },
+    {
+      "name": "sd_logger",
+      "priority": 150,
+      "period_us": 10000,
+      "wcet_us": 1200,
+      "deadline_us": 10000
+    }
+  ]
+}
