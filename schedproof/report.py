@@ -173,7 +173,7 @@ def timeline_svg(
             f'<text x="{lx + 15}" y="{height - 9}" fill="#94a3b8" font-size="11" '
             f'font-family="ui-sans-serif,system-ui,sans-serif">{label}</text>'
         )
-        lx += 22 + len(label) * 6.4
+        lx += 34 + len(label) * 6.6
 
     parts.append("</svg>")
     return "".join(parts)
